@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Digital Notice Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Digital Notice Board</h1>
+    <p>IoT-Based Notice Management System</p>
+  </header>
+
+  <main>
+    <section id="loginSection" class="notice-form">
+      <h2>Administrator Login</h2>
+
+      <form id="loginForm">
+        <label for="adminEmail">Email Address</label>
+        <input id="adminEmail" type="email"
+               autocomplete="username" required>
+
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Log In</button>
+      </form>
+
+      <p id="loginStatus" role="status"></p>
+    </section>
+
+    <div id="adminDashboard" hidden>
+      <section class="notice-form">
+        <h2>Publish a Notice</h2>
+        <p id="adminInfo"></p>
+
+        <label for="noticeTitle">Notice Title</label>
+        <input id="noticeTitle" type="text"
+               maxlength="150" required>
+
+        <label for="noticeMessage">Notice Message</label>
+        <textarea id="noticeMessage" rows="4"
+                  maxlength="5000" required></textarea>
+
+        <button id="publishButton" type="button">
+          Publish Notice
+        </button>
+
+        <p id="status" role="status"></p>
+        <button id="logoutButton" type="button">Log Out</button>
+      </section>
+
+      <section class="published">
+        <h2>Published Notice History</h2>
+        <div id="noticesList">
+          <p>Notices will appear here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Smart Digital Notice Board Project</p>
+    <p>Physical LED display integration planned</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Credentials
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+firebase-adminsdk*.json
+
+# Arduino build files
+*.hex
+*.elf
+
+# Private Arduino Wi-Fi credentials
+smart_notice_board/secrets.h

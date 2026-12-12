@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice Board Test</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 480px; margin: 30px auto; padding: 0 16px; }
+  input, textarea, button { width: 100%; box-sizing: border-box; padding: 10px; margin: 6px 0 12px; font-size: 16px; }
+  button { background: #0b4f8a; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  #logout { background: #666; }
+  #status { min-height: 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+<h2>Notice Board Test</h2>
+
+<div id="login">
+  <label>Email</label>
+  <input id="email" type="email" autocomplete="username">
+  <label>Password</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button id="loginBtn">Log in</button>
+</div>
+
+<div id="app" hidden>
+  <label>Notice title</label>
+  <input id="title" type="text">
+  <label>Notice message</label>
+  <textarea id="message" rows="3"></textarea>
+  <button id="publishBtn">Publish to display</button>
+  <button id="logout">Log out</button>
+</div>
+
+<div id="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, set, push, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+// ---- PASTE YOUR CONFIG HERE (Project settings > Your apps > SDK setup and configuration) ----
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDmtexsCaqEl1VC23J0r9DQswOreTBPOO0",
+  authDomain: "digital-notice-board-be939.firebaseapp.com",
+  databaseURL: "https://digital-notice-board-be939-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "digital-notice-board-be939",
+  storageBucket: "https://digital-notice-board-be939-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  messagingSenderId: "1041660951366",
+  appId: "1:1041660951366:web:e46f827d7d41fa1be5c347",
+  measurementId: "G-Q660M61XVX"
+};
+// -----------------------------------------------------------------------------------------------
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+const status = (msg) => { $("status").textContent = msg; };
+
+onAuthStateChanged(auth, user => {
+  $("login").hidden = !!user;
+  $("app").hidden = !user;
+  status(user ? "Logged in as " + user.email : "Not logged in");
+});
+
+$("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (e) {
+    status("Login failed: " + e.code);
+  }
+};
+
+$("logout").onclick = () => signOut(auth);
+
+$("publishBtn").onclick = async () => {
+  const title = $("title").value.trim();
+  const message = $("message").value.trim();
+  if (!title || !message) { status("Enter both title and message."); return; }
+  try {
+    await set(ref(db, "currentNotice"), { title, message });
+    await push(ref(db, "notices"), { title, message, time: serverTimestamp() });
+    status("Published. Check the display.");
+  } catch (e) {
+    status("Publish failed: " + e.code);
+  }
+};
+</script>
+</body>
+</html>

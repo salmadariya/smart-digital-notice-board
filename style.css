@@ -1,0 +1,199 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+header {
+  background: #12345a;
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+}
+
+main {
+  width: 90%;
+  max-width: 850px;
+  margin: 30px auto;
+  display: grid;
+  gap: 24px;
+}
+
+.notice-form,
+.published {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #1769aa;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #104d80;
+}
+
+#currentNotice {
+  padding: 16px;
+  background: #eaf3ff;
+  border-left: 5px solid #1769aa;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+/* Notice history layout */
+#currentNotice {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  background: transparent;
+  border-left: none;
+}
+
+.notice-card {
+  padding: 18px;
+  background: #eaf3ff;
+  border-left: 5px solid #1769aa;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.notice-card h3 {
+  margin-top: 0;
+  color: #12345a;
+}
+
+.notice-card small {
+  display: block;
+  margin-top: 12px;
+  color: #475569;
+}
+
+.notice-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notice-actions button {
+  margin-top: 12px;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.notice-actions .edit-button {
+  background: #1769aa;
+}
+
+.notice-actions .delete-button {
+  background: #b42318;
+}
+
+/* Simulated LED display */
+.led-section {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.led-section > p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.led-board {
+  background: #101010;
+  padding: 18px;
+  border: 5px solid #343434;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.led-label {
+  color: #ff5b5b;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.led-window {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #ff2929;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: clamp(18px, 3vw, 28px);
+  text-shadow: 0 0 6px #ff2929;
+}
+
+#ledMessage {
+  display: inline-block;
+  min-width: 100%;
+  animation: led-scroll 12s linear infinite;
+}
+
+@keyframes led-scroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+#noticeSelector {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+}
